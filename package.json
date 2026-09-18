@@ -4,8 +4,12 @@
   "private": true,
   "description": "Plataforma de servicios agropecuarios - Astro Frontend + Express Backend",
   "scripts": {
+    "dev": "concurrently -k -n \"BACKEND,FRONTEND\" -c \"yellow.bold,green.bold\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
-    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }
