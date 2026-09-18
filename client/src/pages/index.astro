@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/common/Navbar.jsx';
+import HeroSection from '../components/hero/HeroSection.astro';
+import { ServicesSection } from '../components/services/ServicesSection.jsx';
+import AboutSection from '../components/about/AboutSection.astro';
+import { ContactForm } from '../components/contact/ContactForm.jsx';
+import { WhatsAppButton } from '../components/common/WhatsAppButton.jsx';
+import '../styles/global.css';
+---
+
+<Layout
+  title="AgroServicios | Cosecha, Siembra Directa y Corte Capilar"
+  description="Servicios agrícolas de alta precisión en Argentina. Cosechadoras axiales, siembra neumática variable y corte capilar para conservar la humedad de su campo."
+>
+  {/* Barra de Navegación Fija */}
+  <Navbar client:load />
+
+  {/* Contenido Principal de la Landing */}
+  <main>
+    <HeroSection />
+    <ServicesSection client:visible />
+    <AboutSection />
+    <ContactForm client:visible />
+  </main>
+
+  {/* Pie de Página */}
+  <footer class="bg-agro-dark-bg border-t border-agro-dark-border py-12 text-agro-text-muted text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-agro-green flex items-center justify-center text-white font-bold">
+          🌾
+        </div>
+        <span class="text-white font-semibold tracking-wide">
+          AGRO<span class="text-agro-green-light">SERVICIOS</span> S.A.
+        </span>
+      </div>
+      <p class="text-center sm:text-left">
+        © {new Date().getFullYear()} AgroServicios. Todos los derechos reservados. Eficiencia y precisión en el campo argentino.
+      </p>
+      <div class="flex gap-6">
+        <a href="#inicio" class="hover:text-agro-green-light transition-colors">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  {/* Botón flotante de WhatsApp activo en toda la experiencia */}
+  <WhatsAppButton client:idle phoneNumber="5491100000000" />
+</Layout>
