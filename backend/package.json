@@ -1,5 +1,5 @@
 {
-  "name": "agro-server",
+  "name": "agro-backend",
   "version": "1.0.0",
   "description": "Backend API para Agro Servicios - Formulario de contacto, cotizador y cotizaciones de granos",
   "main": "src/server.js",

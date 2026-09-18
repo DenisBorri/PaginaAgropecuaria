@@ -14,8 +14,8 @@ Landing Page de alta conversión para servicios agropecuarios en Argentina con d
 ## 📁 Estructura del Proyecto
 
 ```text
-agro-landing/
-├── client/                      # Frontend Astro + React + Tailwind
+PaginaAgropecuaria/
+├── frontend/                    # Frontend Astro + React + Tailwind
 │   ├── public/
 │   ├── src/
 │   │   ├── components/
@@ -25,13 +25,12 @@ agro-landing/
 │   │   │   ├── about/           # Trayectoria y compromiso rural (Astro)
 │   │   │   └── contact/         # Formulario de presupuesto (React)
 │   │   ├── layouts/             # Layout principal, SEO y fuentes
-│   │   ├── pages/index.astro    # Página principal
-│   │   └── styles/global.css    # Directivas Tailwind
+│   │   └── pages/index.astro    # Página principal
 │   ├── astro.config.mjs
 │   ├── tailwind.config.mjs
 │   └── package.json
 │
-├── server/                      # Backend Express (MVC)
+├── backend/                     # Backend Express (MVC)
 │   ├── src/
 │   │   ├── controllers/         # Lógica de formularios y presupuestos
 │   │   ├── routes/              # Endpoints modulares (contact, [quotes], [cereales])
@@ -55,11 +54,11 @@ En la terminal, puedes instalar ambas partes:
 
 ```bash
 # Frontend
-cd client
+cd frontend
 npm install
 
 # Backend
-cd ../server
+cd ../backend
 npm install
 ```
 
@@ -67,14 +66,14 @@ npm install
 
 **Backend (Puerto 4000):**
 ```bash
-cd server
+cd backend
 npm run dev
 ```
 > Endpoint de prueba: `POST http://localhost:4000/api/contact`
 
 **Frontend (Puerto 4321):**
 ```bash
-cd client
+cd frontend
 npm run dev
 ```
 > Abrir en el navegador: `http://localhost:4321`
