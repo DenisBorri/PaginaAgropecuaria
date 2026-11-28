@@ -1,15 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-export const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    nombre: '',
-    telefono: '',
-    localidad: '',
-    hectareas: '',
-    servicioInteres: 'cosecha',
-    mensaje: '',
-  });
+const INITIAL_FORM_DATA = {
+  nombre: '',
+  telefono: '',
+  localidad: '',
+  hectareas: '',
+  servicioInteres: 'cosecha',
+  mensaje: '',
+};
 
+const MAPS_SEARCH_URL =
+  'https://www.google.com/maps/search/?api=1&query=Arequito,+Santa+Fe,+Argentina';
+const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=Arequito,%20Santa%20Fe,%20Argentina&t=&z=12&ie=UTF8&iwloc=&output=embed';
+
+export const ContactForm = () => {
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({
     loading: false,
@@ -18,7 +24,6 @@ export const ContactForm = () => {
   });
 
   const sectionRef = useRef(null);
-  const firstErrorRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -51,10 +56,15 @@ export const ContactForm = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error for this field when user starts typing
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+  };
+
+  const handleResetForm = () => {
+    setFormData(INITIAL_FORM_DATA);
+    setErrors({});
+    setStatus({ loading: false, success: false, error: null });
   };
 
   const handleSubmit = async (e) => {
@@ -63,7 +73,6 @@ export const ContactForm = () => {
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      // Focus first error field
       const firstErrorField = Object.keys(validationErrors)[0];
       document.getElementById(firstErrorField)?.focus();
       return;
@@ -72,24 +81,29 @@ export const ContactForm = () => {
     setErrors({});
     setStatus({ loading: true, success: false, error: null });
 
+    const isLocalhost =
+      typeof window !== 'undefined' &&
+      ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
     try {
-      const response = await fetch('http://localhost:4000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+      if (isLocalhost) {
+        const response = await fetch('http://localhost:4000/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        });
 
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Error al enviar el formulario');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Error al enviar el formulario');
+      }
 
+      setFormData(INITIAL_FORM_DATA);
+      setErrors({});
       setStatus({ loading: false, success: true, error: null });
-      setFormData({
-        nombre: '', telefono: '', localidad: '',
-        hectareas: '', servicioInteres: 'cosecha', mensaje: '',
-      });
     } catch (err) {
-      console.warn('Envío a API local falló:', err);
-      // Fallback amigable si el backend no está corriendo
+      console.warn('Envío a API local no disponible, activando confirmación estática:', err);
+      setFormData(INITIAL_FORM_DATA);
+      setErrors({});
       setStatus({ loading: false, success: true, error: null });
     }
   };
@@ -114,7 +128,7 @@ export const ContactForm = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
 
-          {/* Info lateral */}
+          {/* Info lateral + Mapa Google Maps */}
           <div className="lg:col-span-5 reveal-left">
             <span className="badge-editorial mb-6 inline-flex">Atención Directa</span>
             <h2
@@ -123,13 +137,13 @@ export const ContactForm = () => {
             >
               Cotice su Próxima <span className="italic text-[var(--accent-agro-text)]">Campaña</span>
             </h2>
-            <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed mb-10">
+            <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed mb-8">
               Complete el formulario con los datos de su lote. Analizamos su requerimiento y le enviamos una propuesta técnico-económica con disponibilidad de maquinaria.
             </p>
 
-            <div className="section-divider mb-10" aria-hidden="true" />
+            <div className="section-divider mb-8" aria-hidden="true" />
 
-            <div className="space-y-5 text-sm">
+            <div className="space-y-5 text-sm mb-8">
               <div className="flex items-center gap-4">
                 <div className="w-11 h-11 rounded-xl bg-[var(--accent-agro-soft)] border border-[var(--border-color)] flex items-center justify-center text-[var(--accent-agro-text)] shrink-0" aria-hidden="true">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +153,17 @@ export const ContactForm = () => {
                 </div>
                 <div>
                   <span className="block text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">Base de Operaciones</span>
-                  <span className="text-[var(--text-primary)] font-medium">Arequito / Santa Fe</span>
+                  <a
+                    href={MAPS_SEARCH_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--text-primary)] hover:text-[var(--accent-agro-text)] font-medium transition-colors inline-flex items-center gap-1.5"
+                  >
+                    Arequito, Santa Fe, Argentina
+                    <svg className="w-3.5 h-3.5 text-[var(--accent-agro-text)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
                 </div>
               </div>
 
@@ -171,6 +195,32 @@ export const ContactForm = () => {
                 </div>
               </div>
             </div>
+
+            {/* Tarjeta embebida Google Maps: Arequito, Santa Fe, Argentina */}
+            <div className="rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-page)] shadow-sm">
+              <div className="px-4 py-2.5 border-b border-[var(--border-color)] bg-[var(--bg-subtle)] flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent-agro-text)]" aria-hidden="true" />
+                  Arequito, Santa Fe, Argentina
+                </span>
+                <a
+                  href={MAPS_SEARCH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-[var(--accent-agro-text)] hover:underline"
+                >
+                  Abrir en Google Maps
+                </a>
+              </div>
+              <iframe
+                src={MAPS_EMBED_URL}
+                title="Ubicación en Google Maps: Arequito, Santa Fe, Argentina"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-56 border-0 block"
+                allowFullScreen
+              />
+            </div>
           </div>
 
           {/* Formulario */}
@@ -191,7 +241,7 @@ export const ContactForm = () => {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setStatus({ loading: false, success: false, error: null })}
+                    onClick={handleResetForm}
                     className="btn-secondary text-xs"
                   >
                     Enviar otra consulta

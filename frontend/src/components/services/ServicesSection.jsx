@@ -114,7 +114,7 @@ export const ServicesSection = () => {
                   style={{ transitionDelay: `${index * 100}ms` }}
                 >
                   <div className="relative group">
-                    <div className="overflow-hidden rounded-2xl border border-[var(--border-color)]">
+                    <div className="relative overflow-hidden rounded-2xl border border-[var(--border-color)]">
                       <img
                         src={service.image}
                         alt={service.imageAlt}
@@ -124,14 +124,20 @@ export const ServicesSection = () => {
                         height="960"
                         className="w-full h-[300px] sm:h-[380px] lg:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
+                      <div
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent"
+                        aria-hidden="true"
+                      />
                     </div>
-                    {/* Stats badge overlay */}
+                    {/* Stats badge overlay (alto contraste en Claro y Oscuro) */}
                     <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-auto">
-                      <span className="inline-flex items-center gap-2 bg-[var(--bg-surface)]/95 backdrop-blur-sm border border-[var(--border-color)] text-[var(--accent-agro-text)] text-xs font-semibold px-4 py-2 rounded-lg shadow-sm">
-                        <svg className="w-4 h-4 text-[var(--accent-harvest-text)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        {service.stats}
+                      <span className="inline-flex items-center gap-2.5 bg-white/95 dark:bg-slate-950/92 backdrop-blur-md border border-[#2E7D32]/30 dark:border-emerald-400/40 text-[#14532D] dark:text-slate-50 text-xs sm:text-sm font-bold tracking-tight px-4 py-2.5 rounded-xl shadow-lg dark:shadow-black/50">
+                        <span className="w-6 h-6 rounded-full bg-[#2E7D32]/15 dark:bg-emerald-400/20 text-[#2E7D32] dark:text-emerald-300 flex items-center justify-center shrink-0" aria-hidden="true">
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                          </svg>
+                        </span>
+                        <span>{service.stats}</span>
                       </span>
                     </div>
                     {/* Decorative offset border */}

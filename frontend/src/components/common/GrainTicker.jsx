@@ -82,7 +82,7 @@ export const GrainTicker = () => {
               return (
                 <div
                   key={key}
-                  className="flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-[var(--bg-surface)]/80 border border-[var(--border-color)] tabular-nums"
+                  className="flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-color)] tabular-nums"
                 >
                   <span className="font-bold text-[var(--text-primary)]">{item.name}</span>
                   <span className="text-[var(--accent-agro-text)] font-semibold" title="Referencia Exportación / USD por tonelada">

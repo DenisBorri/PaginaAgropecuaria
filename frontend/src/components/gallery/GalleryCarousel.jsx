@@ -120,7 +120,7 @@ const CarouselBlock = ({
         className="relative rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] shadow-sm overflow-hidden"
       >
         {/* Barra superior de estado */}
-        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-[var(--border-color)] bg-[var(--bg-subtle)]/70">
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-[var(--border-color)] bg-[var(--bg-subtle)]">
           <div className="flex items-center gap-2.5 min-w-0">
             <span
               className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 ${
@@ -161,7 +161,7 @@ const CarouselBlock = ({
               <button
                 type="button"
                 onClick={() => scrollToSlide(currentIndex - 1)}
-                className="pointer-events-auto w-11 h-11 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--accent-agro)] hover:text-white hover:border-[var(--accent-agro)] shadow-md transition-all flex items-center justify-center"
+                className="pointer-events-auto w-11 h-11 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--accent-agro)] hover:text-white hover:border-[var(--accent-agro)] shadow-md transition-all flex items-center justify-center"
                 aria-label="Imagen anterior"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -172,7 +172,7 @@ const CarouselBlock = ({
               <button
                 type="button"
                 onClick={() => scrollToSlide(currentIndex + 1)}
-                className="pointer-events-auto w-11 h-11 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--accent-agro)] hover:text-white hover:border-[var(--accent-agro)] shadow-md transition-all flex items-center justify-center"
+                className="pointer-events-auto w-11 h-11 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--accent-agro)] hover:text-white hover:border-[var(--accent-agro)] shadow-md transition-all flex items-center justify-center"
                 aria-label="Imagen siguiente"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -259,7 +259,7 @@ const CarouselBlock = ({
         </p>
 
         {/* Indicadores y miniaturas */}
-        <div className="px-4 sm:px-6 py-3 bg-[var(--bg-subtle)]/60 border-t border-[var(--border-color)] flex flex-col gap-3">
+        <div className="px-4 sm:px-6 py-3 bg-[var(--bg-subtle)] border-t border-[var(--border-color)] flex flex-col gap-3">
           <nav
             aria-label={`Seleccionar diapositiva de ${title}`}
             className="flex items-center justify-center flex-wrap gap-1"
