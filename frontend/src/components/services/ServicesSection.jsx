@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const servicesData = [
   {
@@ -7,136 +7,197 @@ const servicesData = [
     tagline: 'Mapeo de rinde satelital y mínimas pérdidas por hectárea.',
     description:
       'Optimizamos la recolección de granos gruesos y finos con telemetría en tiempo real. Reducimos el porcentaje de quebrado y pérdidas por cola, garantizando la máxima entrega en tolva.',
-    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1200&q=80',
+    image: './imagenes/Cosechadora%202.jpeg',
+    imageAlt: 'Vista aérea de cosechadora axial trabajando en lote de soja junto a tractor con tolva autodescargable',
     stats: 'Pérdida estimada < 0.5%',
     machinery: [
-      { name: 'Cosechadoras Axiales de última generación con telemetría y sensores de humedad' },
-      { name: 'Plataformas Draper de 40 y 45 pies con copiador de terreno flexible' },
-      { name: 'Tolvas autodescargables de 35.000 L con balanza y descarga ultra rápida' },
+      'Cosechadoras John Deere con telemetría y sensores de humedad',
+      'Plataformas Draper de 40 y 45 pies con copiador de terreno',
+      'Tolvas autodescargables de 35.000 L con balanza integrada',
+      'Control de rinde por hectárea y kilos',
     ],
   },
   {
     id: 'siembra',
-    title: 'Siembra Directa Inteligente',
-    tagline: 'Corte línea a línea y distribución micrométrica de semilla.',
+    title: 'Siembra Inteligente',
+    tagline: 'Dosificación variable y distribución micrométrica de semilla.',
     description:
       'Implantación precisa con dosificación variable para optimizar la densidad según la zona ambiental del lote. Máxima uniformidad en emergencia para maíz, soja, girasol y trigo.',
-    image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80',
+    image: './imagenes/Sembradora%203.jpeg',
+    imageAlt: 'Tractor agrícola traccionando sembradora neumática de tolvas amarillas sobre rastrojo',
     stats: 'Monitoreo SeedStar y corte automático',
     machinery: [
-      { name: 'Sembradoras neumáticas de tiro de punta con corte eléctrico surco por surco' },
-      { name: 'Tractores articulados de alta tracción y baja compactación (rodado dual)' },
-      { name: 'Cisternas de fertilización líquida dirigida al surco de siembra' },
+      'Sembradoras neumáticas con corte eléctrico surco por surco',
+      'Tractores articulados de alta tracción y baja compactación',
+      'Corte por secciones y tasa variable',
     ],
   },
   {
     id: 'corte-capilar',
-    title: 'Corte Capilar y Desmalezado Mecánico',
+    title: 'Corte Capilar y Desmalezado',
     tagline: 'Conservación del agua del perfil sin dependencia de químicos.',
     description:
-      'Labranza conservacionista ultra-superficial (2 a 4 cm). Interrumpe la evaporación ascendente para retener milímetros de humedad clave en el barbecho y elimina mecánicamente malezas resistentes (rama negra, yuyo colorado) sin fitotoxicidad residual.',
-    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80',
+      'Labranza conservacionista ultra-superficial (2 a 4 cm). Interrumpe la evaporación ascendente para retener milímetros de humedad clave en el barbecho y elimina mecánicamente malezas resistentes.',
+    image: './imagenes/Corte%20Capilar%202.jpeg',
+    imageAlt: 'Tractor con equipo azul de corte capilar COR CAP 13000 trabajando sobre rastrojo seco',
     stats: 'Hasta 40mm de agua conservada',
     machinery: [
-      { name: 'Acondicionadores de suelo / Rastras Diamante de alta velocidad (12-16 km/h)' },
-      { name: 'Discos planos escotados con rodillos desterronadores de sellado' },
-      { name: 'Piloto automático hidráulico RTK con repetibilidad de 2.5 cm' },
+      'Acondicionadores de suelo / Rastras Diamante de alta velocidad',
+      'Discos planos escotados con rodillos desterronadores',
+      'Piloto automático',
     ],
   },
 ];
 
 export const ServicesSection = () => {
-  return (
-    <section id="servicios" className="py-24 bg-agro-dark-bg text-agro-text-primary relative overflow-hidden">
-      {/* Luces sutiles de fondo */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-agro-green/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 -right-48 w-96 h-96 bg-agro-green/10 rounded-full blur-3xl pointer-events-none" />
+  const sectionRef = useRef(null);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    const elements = sectionRef.current?.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    elements?.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      id="servicios"
+      ref={sectionRef}
+      className="py-24 lg:py-32 bg-[var(--bg-page)] relative overflow-hidden transition-colors duration-300"
+      aria-labelledby="servicios-titulo"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Encabezado */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-agro-green-surface border border-agro-green/30 text-agro-green-light text-xs font-semibold uppercase tracking-wider mb-4">
-            Tecnología y Operatividad en Campo
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white mb-4">
-            Servicios Agrícolas de <span className="text-agro-green-light">Alto Rendimiento</span>
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-20 reveal">
+          <span className="badge-editorial mb-6 inline-flex">
+            Nuestras Soluciones
+          </span>
+          <h2
+            id="servicios-titulo"
+            className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-[var(--text-primary)] tracking-tight mb-4"
+          >
+            Servicios de <span className="italic text-[var(--accent-agro-text)]">Alto Rendimiento</span>
           </h2>
-          <p className="text-agro-text-secondary text-base sm:text-lg">
-            Combinamos potencia de parque de maquinarias con telemetría satelital para asegurar la rentabilidad de cada hectárea de su campo.
+          <p className="text-[var(--text-secondary)] text-lg leading-relaxed">
+            Potencia de maquinaria con tecnología satelital para asegurar la rentabilidad de cada hectárea de su campo.
           </p>
+          <div className="section-divider mx-auto mt-8" aria-hidden="true" />
         </div>
 
-        {/* Grilla de 3 Servicios */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {servicesData.map((service) => (
-            <article
-              key={service.id}
-              className="flex flex-col bg-agro-dark-surface border border-agro-dark-border rounded-2xl overflow-hidden hover:border-agro-green/50 transition-all duration-300 group hover:shadow-card-hover"
-            >
-              {/* Imagen panorámica con overlay y badge */}
-              <div className="relative aspect-video overflow-hidden bg-agro-dark-card">
-                <img
-                  src={service.image}
-                  alt={`${service.title} - Maquinaria agrícola`}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-agro-dark-surface via-transparent to-black/30" />
-                <span className="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-agro-green/40 text-agro-green-light text-xs font-semibold px-2.5 py-1 rounded-md">
-                  {service.stats}
-                </span>
-              </div>
+        {/* Services — Alternating Layout */}
+        <div className="space-y-20 lg:space-y-28">
+          {servicesData.map((service, index) => {
+            const isReversed = index % 2 === 1;
+            return (
+              <article
+                key={service.id}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
+                aria-labelledby={`service-${service.id}`}
+              >
+                {/* Image */}
+                <div
+                  className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : ''} ${
+                    isReversed ? 'reveal-right' : 'reveal-left'
+                  }`}
+                  style={{ transitionDelay: `${index * 100}ms` }}
+                >
+                  <div className="relative group">
+                    <div className="overflow-hidden rounded-2xl border border-[var(--border-color)]">
+                      <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        width="1280"
+                        height="960"
+                        className="w-full h-[300px] sm:h-[380px] lg:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                    </div>
+                    {/* Stats badge overlay */}
+                    <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-auto">
+                      <span className="inline-flex items-center gap-2 bg-[var(--bg-surface)]/95 backdrop-blur-sm border border-[var(--border-color)] text-[var(--accent-agro-text)] text-xs font-semibold px-4 py-2 rounded-lg shadow-sm">
+                        <svg className="w-4 h-4 text-[var(--accent-harvest-text)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {service.stats}
+                      </span>
+                    </div>
+                    {/* Decorative offset border */}
+                    <div
+                      className={`absolute -z-10 top-4 ${isReversed ? '-left-4' : '-right-4'} bottom-4 w-full rounded-2xl border-2 border-[var(--border-color)]`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
 
-              {/* Contenido de la Tarjeta */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-xl font-bold font-display text-white group-hover:text-agro-green-light transition-colors mb-2">
+                {/* Text Content */}
+                <div
+                  className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : ''} reveal`}
+                  style={{ transitionDelay: `${index * 100 + 150}ms` }}
+                >
+                  <span className="text-xs font-bold uppercase tracking-[0.15em] text-[var(--accent-harvest-text)] mb-3 block">
+                    {service.tagline}
+                  </span>
+                  <h3
+                    id={`service-${service.id}`}
+                    className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-[var(--text-primary)] tracking-tight mb-4"
+                  >
                     {service.title}
                   </h3>
-                  <p className="text-xs text-agro-yellow font-medium mb-3">
-                    {service.tagline}
-                  </p>
-                  <p className="text-agro-text-secondary text-sm leading-relaxed mb-6">
+                  <p className="text-[var(--text-secondary)] text-base leading-relaxed mb-8">
                     {service.description}
                   </p>
 
-                  {/* Detalle del Parque de Maquinarias */}
-                  <div className="border-t border-agro-dark-border pt-4 mb-6">
-                    <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-agro-green animate-pulse" />
-                      Maquinaria y Tecnología Aplicada:
+                  {/* Machinery List */}
+                  <div className="border-t border-[var(--border-color)] pt-6 mb-8">
+                    <h4 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-agro-text)]" aria-hidden="true" />
+                      Maquinaria y Tecnología
                     </h4>
-                    <ul className="space-y-2.5">
-                      {service.machinery.map((item, index) => (
-                        <li key={index} className="flex items-start text-xs text-agro-text-secondary">
+                    <ul className="space-y-3" role="list">
+                      {service.machinery.map((item, idx) => (
+                        <li key={idx} className="flex items-start text-sm text-[var(--text-secondary)]">
                           <svg
-                            className="w-4 h-4 text-agro-green-light shrink-0 mr-2 mt-0.5"
+                            className="w-4 h-4 text-[var(--accent-agro-text)] shrink-0 mr-3 mt-0.5"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
+                            aria-hidden="true"
                           >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                           </svg>
-                          <span>{item.name}</span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
+
+                  <a
+                    href="#contacto"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-agro-text)] link-underline transition-colors"
+                  >
+                    Consultar disponibilidad
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </a>
                 </div>
-
-                {/* Botón de Cotización Directa */}
-                <a
-                  href="#contacto"
-                  className="w-full mt-2 inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-agro-dark-card hover:bg-agro-green text-agro-text-primary hover:text-white text-xs font-semibold transition-all duration-200 border border-agro-dark-border hover:border-agro-green"
-                >
-                  Consultar disponibilidad de {service.title.split(' ')[0]}
-                </a>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

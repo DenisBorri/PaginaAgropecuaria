@@ -1,45 +1,131 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
         agro: {
-          green: {
-            DEFAULT: '#367C2B', // Verde John Deere oficial
-            light: '#4EA73B',
-            dark: '#26571E',
-            hover: '#2E6B24',
-            surface: 'rgba(54, 124, 43, 0.12)',
-          },
-          yellow: {
-            DEFAULT: '#FFDE00', // Amarillo contrastante
-            dark: '#D4B800',
-          },
-          dark: {
-            bg: '#0D0F0D',       // Fondo principal profundo
-            surface: '#141714',  // Fondo de secciones y cards
-            card: '#1A1E1A',     // Card elevada
-            border: '#283028',   // Bordes sutiles
-            hover: '#222822',
-          },
-          text: {
-            primary: '#F3F4F6',   // Blanco humo de alto contraste
-            secondary: '#9CA3AF', // Gris para descripciones técnicas
-            muted: '#6B7280',
-          },
+          DEFAULT: '#2E7D32',
+          hover: '#246627',
+          light: '#4ADE80',
+        },
+        cosecha: {
+          DEFAULT: '#D97706',
+          hover: '#B45309',
+          light: '#FBBF24',
+        },
+        tierra: {
+          50:  '#FDF8F3',
+          100: '#FAF0E6',
+          200: '#F0DCC8',
+          300: '#E2C4A0',
+          400: '#C9A67A',
+          500: '#A68056',
+          600: '#8B5E3C',
+          700: '#6D452B',
+          800: '#4E301E',
+          900: '#2E1B10',
+          950: '#1A0F09',
+        },
+        oliva: {
+          50:  '#F5F7F0',
+          100: '#E8EDD9',
+          200: '#D0DDB3',
+          300: '#AABD7C',
+          400: '#8BA256',
+          500: '#6B8039',
+          600: '#556B2F',
+          700: '#435526',
+          800: '#34401E',
+          900: '#252D15',
+          950: '#141A0B',
+        },
+        trigo: {
+          50:  '#FEFBF0',
+          100: '#FDF5D9',
+          200: '#FAE9AB',
+          300: '#F2D56E',
+          400: '#E8BF3C',
+          500: '#D4A847',
+          600: '#B88A25',
+          700: '#8F6A1D',
+          800: '#6B4F17',
+          900: '#4A3711',
+          950: '#2C200A',
+        },
+        crema: {
+          DEFAULT: '#FAF6F0',
+          50:  '#FFFFFF',
+          100: '#FDF9F5',
+          200: '#FAF6F0',
+          300: '#F2EBE0',
+          400: '#E8DCC8',
+          500: '#D4C5AA',
+          600: '#B8A688',
+          700: '#968369',
+          800: '#6B5D4A',
+          900: '#413831',
+        },
+        campo: {
+          oscuro:   '#1E1E18',
+          medio:    '#3A3628',
+          claro:    '#5A5340',
+          borde:    '#D4C5AA',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Outfit', 'Inter', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        body:    ['"Source Sans 3"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        'green-glow': '0 0 25px -5px rgba(54, 124, 43, 0.35)',
-        'card-hover': '0 20px 30px -10px rgba(0, 0, 0, 0.7), 0 0 15px 0 rgba(54, 124, 43, 0.2)',
+        'warm-sm': '0 1px 2px 0 rgba(139, 94, 60, 0.08)',
+        'warm':    '0 4px 12px -2px rgba(139, 94, 60, 0.12), 0 2px 4px -2px rgba(139, 94, 60, 0.08)',
+        'warm-md': '0 8px 24px -4px rgba(139, 94, 60, 0.15), 0 4px 8px -4px rgba(139, 94, 60, 0.1)',
+        'warm-lg': '0 16px 48px -8px rgba(139, 94, 60, 0.18), 0 8px 16px -4px rgba(139, 94, 60, 0.12)',
+        'warm-xl': '0 24px 64px -12px rgba(139, 94, 60, 0.22), 0 12px 24px -8px rgba(139, 94, 60, 0.14)',
+        'editorial': '8px 8px 0px rgba(85, 107, 47, 0.15)',
+      },
+      keyframes: {
+        'fade-up': {
+          '0%':   { opacity: '0', transform: 'translateY(24px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%':   { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'slide-right': {
+          '0%':   { opacity: '0', transform: 'translateX(-32px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        'slide-left': {
+          '0%':   { opacity: '0', transform: 'translateX(32px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        'scale-in': {
+          '0%':   { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        'draw-line': {
+          '0%':   { width: '0' },
+          '100%': { width: '100%' },
+        },
+        'counter': {
+          '0%':   { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'fade-up':     'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'fade-in':     'fade-in 0.6s ease forwards',
+        'slide-right': 'slide-right 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'slide-left':  'slide-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'scale-in':    'scale-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'draw-line':   'draw-line 1s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'counter':     'counter 0.5s ease forwards',
       },
     },
   },

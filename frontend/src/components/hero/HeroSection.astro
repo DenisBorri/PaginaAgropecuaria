@@ -1,74 +1,89 @@
 ---
-// HeroSection.astro
+// HeroSection.astro — Adaptado a Modo Claro/Oscuro y rutas relativas
 ---
 
-<section id="inicio" class="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 overflow-hidden bg-agro-dark-bg">
-  {/* Imagen de fondo con overlay oscuro gradiente */}
+<section
+  id="inicio"
+  class="relative min-h-screen flex items-center pt-[calc(var(--header-offset)+2rem)] pb-20 overflow-hidden bg-[var(--bg-page)] noise-overlay transition-colors duration-300"
+>
+  {/* ── Background image with adaptive theme overlay ── */}
   <div class="absolute inset-0 z-0">
     <img
-      src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80"
-      alt="Campo argentino con maquinaria agrícola"
-      class="w-full h-full object-cover opacity-25 filter grayscale contrast-125"
+      src="./hero-field.jpg"
+      alt="Campo de trigo dorado al amanecer en la Pampa Húmeda Argentina con cosechadora de precisión"
+      class="w-full h-full object-cover"
+      fetchpriority="high"
+      decoding="async"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-agro-dark-bg/80 via-agro-dark-bg/95 to-agro-dark-bg"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg-page)] via-[var(--bg-page)]/92 to-[var(--bg-page)]/45 lg:to-[var(--bg-page)]/15"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-page)] via-transparent to-[var(--bg-page)]/40"></div>
   </div>
 
-  {/* Resplandor decorativo central */}
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-agro-green/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-    
-    {/* Tagline superior */}
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-agro-dark-card border border-agro-green/40 text-agro-green-light text-xs font-semibold uppercase tracking-widest mb-8 shadow-green-glow">
-      <span class="w-2 h-2 rounded-full bg-agro-green animate-ping"></span>
-      Servicios Agrícolas de Precisión · Pampa Húmeda
+      {/* ── Text Column ── */}
+      <div class="lg:col-span-7 xl:col-span-6">
+
+        {/* Tagline */}
+        <div class="badge-editorial mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent-agro-text)] animate-pulse" aria-hidden="true"></span>
+          Servicios Agrícolas de Precisión
+        </div>
+
+        {/* H1 — Single per page for SEO */}
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-6 animate-fade-up" style="animation-delay: 0.2s;">
+          Eficiencia y <span class="italic text-[var(--accent-agro-text)]">Rendimiento</span> en Cada Hectárea
+        </h1>
+
+        {/* Subtitle */}
+        <p class="text-[var(--text-secondary)] text-lg sm:text-xl max-w-xl leading-relaxed mb-10 font-normal animate-fade-up" style="animation-delay: 0.35s;">
+          Cosecha de precisión con GNSS/satelital, siembra neumática variable y corte capilar para cuidar la humedad de su suelo y optimizar sus costos.
+        </p>
+
+        {/* CTAs */}
+        <div class="flex flex-col sm:flex-row items-start gap-4 mb-16 animate-fade-up" style="animation-delay: 0.5s;">
+          <a href="#contacto" class="btn-primary">
+            Solicitar Presupuesto
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="#servicios" class="btn-secondary">
+            Nuestros Servicios
+          </a>
+        </div>
+
+        {/* Trust Metrics — Ficha Técnica style */}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-[var(--border-color)] animate-fade-up" style="animation-delay: 0.65s;">
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-bold text-[var(--text-primary)]">+180k</span>
+            <span class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1 font-semibold">Hectáreas Trabajadas</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-bold text-[var(--accent-agro-text)]">2.5cm</span>
+            <span class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1 font-semibold">Precisión RTK</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-bold text-[var(--accent-harvest-text)]">&lt;0.5%</span>
+            <span class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1 font-semibold">Pérdida Cosecha</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-bold text-[var(--text-primary)]">24/7</span>
+            <span class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1 font-semibold">Telemetría Activa</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hidden lg:block lg:col-span-5 xl:col-span-6" aria-hidden="true"></div>
     </div>
+  </div>
 
-    {/* Título Principal */}
-    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-display text-white tracking-tight leading-[1.1] max-w-4xl mx-auto mb-6">
-      Máxima Eficiencia y <span class="text-transparent bg-clip-text bg-gradient-to-r from-agro-green-light via-emerald-400 to-agro-yellow">Rendimiento en Cada Hectárea</span>
-    </h1>
-
-    {/* Subtítulo enfocado en conversión */}
-    <p class="text-agro-text-secondary text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-      Tecnología de siembra directa variable, cosecha de precisión y corte capilar para cuidar la humedad de su suelo y optimizar sus costos operativos.
-    </p>
-
-    {/* Call to Actions */}
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-16">
-      <a
-        href="#contacto"
-        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-agro-green hover:bg-agro-green-light text-white font-bold text-sm tracking-wider uppercase transition-all shadow-green-glow hover:scale-105"
-      >
-        Solicitar Presupuesto
-      </a>
-      <a
-        href="#servicios"
-        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-agro-dark-card hover:bg-agro-dark-hover text-agro-text-primary border border-agro-dark-border hover:border-agro-green/50 font-semibold text-sm transition-all"
-      >
-        Ver Maquinaria
-      </a>
-    </div>
-
-    {/* Métricas / Trust indicators */}
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-8 border-t border-agro-dark-border/60">
-      <div class="p-3">
-        <div class="text-2xl sm:text-3xl font-extrabold font-display text-white">+180.000</div>
-        <div class="text-xs text-agro-text-muted uppercase tracking-wider mt-1">Hectáreas Trabajadas</div>
-      </div>
-      <div class="p-3">
-        <div class="text-2xl sm:text-3xl font-extrabold font-display text-agro-green-light">RTK 2.5cm</div>
-        <div class="text-xs text-agro-text-muted uppercase tracking-wider mt-1">Precisión Satelital</div>
-      </div>
-      <div class="p-3">
-        <div class="text-2xl sm:text-3xl font-extrabold font-display text-agro-yellow">&lt; 0.5%</div>
-        <div class="text-xs text-agro-text-muted uppercase tracking-wider mt-1">Pérdida en Cosecha</div>
-      </div>
-      <div class="p-3">
-        <div class="text-2xl sm:text-3xl font-extrabold font-display text-white">24/7</div>
-        <div class="text-xs text-agro-text-muted uppercase tracking-wider mt-1">Telemetría y Guardia</div>
-      </div>
-    </div>
-
+  {/* ── Decorative bottom curve ── */}
+  <div class="absolute bottom-0 left-0 right-0 z-10 text-[var(--bg-page)]">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80V40C240 0 480 0 720 20C960 40 1200 60 1440 40V80H0Z" fill="currentColor" />
+    </svg>
   </div>
 </section>

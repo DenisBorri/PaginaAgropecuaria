@@ -1,34 +1,34 @@
 /**
  * Controlador para la gestión de solicitudes de contacto de productores agrícolas
+ * Separación de responsabilidades: la validación se maneja en middleware
+ * (Skill: nodejs-backend-patterns — controller solo maneja HTTP request/response)
  */
 export const handleContactForm = async (req, res, next) => {
   try {
-    const { nombre, telefono, localidad, hectareas, mensaje } = req.body;
+    const { nombre, telefono, localidad, hectareas, servicioInteres, mensaje } = req.body;
 
-    // Validación básica de campos requeridos
-    if (!nombre || !telefono || !localidad) {
-      return res.status(400).json({
-        success: false,
-        message: 'Nombre, teléfono y localidad son campos obligatorios.',
-      });
-    }
-
-    // Registro o envío por correo (En producción: integración con Nodemailer, Resend o CRM rural)
+    // Construir lead data (en producción: persistir en DB o enviar a CRM)
     const newLead = {
       id: Date.now().toString(),
-      nombre: nombre.trim(),
-      telefono: telefono.trim(),
-      localidad: localidad.trim(),
-      hectareas: hectareas ? Number(hectareas) : 'No especificado',
-      mensaje: mensaje ? mensaje.trim() : '',
+      nombre,
+      telefono,
+      localidad,
+      hectareas: hectareas ? Number(hectareas) : null,
+      servicioInteres: servicioInteres || 'no especificado',
+      mensaje: mensaje || '',
       fecha: new Date().toISOString(),
       estado: 'Pendiente de contacto comercial',
     };
 
-    console.log('--------------------------------------------------');
-    console.log('[NUEVA SOLICITUD DE CONTACTO / PRESUPUESTO RECIBIDA]');
-    console.log(JSON.stringify(newLead, null, 2));
-    console.log('--------------------------------------------------');
+    // Logging estructurado (Skill: nodejs-best-practices)
+    console.log(JSON.stringify({
+      event: 'NUEVA_SOLICITUD_CONTACTO',
+      timestamp: newLead.fecha,
+      leadId: newLead.id,
+      localidad: newLead.localidad,
+      hectareas: newLead.hectareas,
+      servicio: newLead.servicioInteres,
+    }));
 
     return res.status(201).json({
       success: true,

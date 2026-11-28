@@ -1,83 +1,147 @@
 ---
-// AboutSection.astro
+// AboutSection.astro — Adaptado a Modo Claro/Oscuro y rutas relativas
 ---
 
-<section id="nosotros" class="py-24 bg-agro-dark-surface border-y border-agro-dark-border text-agro-text-primary relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      
-      {/* Columna Texto de Confianza */}
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-agro-dark-card border border-agro-green/30 text-agro-green-light text-xs font-semibold uppercase tracking-wider mb-4">
-          Nuestra Trayectoria
+<section
+  id="nosotros"
+  class="py-24 lg:py-32 bg-[var(--bg-page)] relative overflow-hidden transition-colors duration-300"
+  aria-labelledby="nosotros-titulo"
+>
+  {/* Subtle texture / pattern background */}
+  <div class="absolute inset-0 opacity-[0.04] pointer-events-none" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <pattern id="field-lines" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="40" x2="40" y2="0" stroke="currentColor" stroke-width="0.5" />
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#field-lines)" />
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    {/* ── Top: Big editorial quote ── */}
+    <div class="text-center max-w-4xl mx-auto mb-20 reveal">
+      <span class="badge-editorial mb-6 inline-flex">Nuestra Trayectoria</span>
+      <h2
+        id="nosotros-titulo"
+        class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-[var(--text-primary)] tracking-tight mb-6"
+      >
+        Más de 35 Años Junto al <span class="italic text-[var(--accent-agro-text)]">Productor Argentino</span>
+      </h2>
+      <div class="section-divider mx-auto" aria-hidden="true"></div>
+    </div>
+
+    {/* ── Main grid: Text + Image ── */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+
+      {/* Text Column */}
+      <div class="lg:col-span-7 reveal-left">
+
+        {/* Quote block */}
+        <div class="relative mb-10 pl-6 border-l-[3px] border-[var(--accent-agro)]">
+          <span class="quote-mark -top-6 -left-2" aria-hidden="true">"</span>
+          <blockquote class="text-xl sm:text-2xl font-display italic text-[var(--text-primary)] leading-relaxed">
+            En el campo, el tiempo no se negocia. Perder la ventana climática impacta directo en el quintal por hectárea.
+          </blockquote>
         </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-white tracking-tight mb-6">
-          Más de 20 Años Junto al <span class="text-agro-green-light">Productor Argentino</span>
-        </h2>
-        
-        <p class="text-agro-text-secondary text-base sm:text-lg leading-relaxed mb-6">
-          Nacimos en el corazón productivo de la Pampa Húmeda entendiendo una premisa inquebrantable: <strong>en el campo, el tiempo no se negocia</strong>. Perder la ventana climática de siembra o demorarse en la cosecha impacta directo en el quintal por hectárea.
+
+        <p class="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed mb-6">
+          Nacimos en el corazón productivo de Santa Fe. No solo ofrecemos capacidad operativa: también aportamos un equipo de maquinistas profesionales y capacitados, telemetría en tiempo real y asistencia mecánica en lote para garantizar cero paradas imprevistas.
         </p>
 
-        <p class="text-agro-text-secondary text-base leading-relaxed mb-8">
-          Por eso no solo alquilamos capacidad operativa: aportamos un equipo de maquinistas profesionales capacitados, telemetría en tiempo real y asistencia mecánica en lote propia para garantizar cero paradas imprevistas.
+        <p class="text-[var(--text-secondary)] text-base leading-relaxed mb-10">
+          Tratamos el campo de cada cliente con el mismo esmero y cuidado que si fuera propio. Porque la confianza de los productores que trabajan con nosotros es nuestro mejor activo.
         </p>
 
-        {/* Pilares de Valor */}
+        {/* Value Pillars */}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-agro-dark-card border border-agro-dark-border">
-            <h4 class="text-white font-bold text-sm mb-1 flex items-center gap-2">
-              <span class="text-agro-green-light">✓</span> Respeto de Ventana Operativa
-            </h4>
-            <p class="text-xs text-agro-text-muted">
+          <div class="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-agro-text)] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-[var(--accent-agro-soft)] flex items-center justify-center text-[var(--accent-agro-text)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h4 class="text-[var(--text-primary)] font-semibold text-sm">Respeto de Ventana Operativa</h4>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
               Puntualidad rigurosa para aprovechar condiciones óptimas de humedad y clima.
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-agro-dark-card border border-agro-dark-border">
-            <h4 class="text-white font-bold text-sm mb-1 flex items-center gap-2">
-              <span class="text-agro-green-light">✓</span> Datos para el Asesor Agrónomo
-            </h4>
-            <p class="text-xs text-agro-text-muted">
+          <div class="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-agro-text)] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-[var(--accent-agro-soft)] flex items-center justify-center text-[var(--accent-agro-text)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <h4 class="text-[var(--text-primary)] font-semibold text-sm">Datos para el Agrónomo</h4>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
               Mapas de rendimiento y archivos de prescripción compatibles con cualquier plataforma GIS.
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-agro-dark-card border border-agro-dark-border">
-            <h4 class="text-white font-bold text-sm mb-1 flex items-center gap-2">
-              <span class="text-agro-green-light">✓</span> Taller Móvil en Lote
-            </h4>
-            <p class="text-xs text-agro-text-muted">
+          <div class="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-agro-text)] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-[var(--accent-agro-soft)] flex items-center justify-center text-[var(--accent-agro-text)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+              </div>
+              <h4 class="text-[var(--text-primary)] font-semibold text-sm">Taller Móvil en Lote</h4>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
               Camionetas de apoyo técnico y repuestos críticos para respuesta en menos de 2 horas.
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-agro-dark-card border border-agro-dark-border">
-            <h4 class="text-white font-bold text-sm mb-1 flex items-center gap-2">
-              <span class="text-agro-green-light">✓</span> Cuidado del Suelo
-            </h4>
-            <p class="text-xs text-agro-text-muted">
+          <div class="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--accent-agro-text)] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-[var(--accent-agro-soft)] flex items-center justify-center text-[var(--accent-agro-text)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h4 class="text-[var(--text-primary)] font-semibold text-sm">Cuidado del Suelo</h4>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
               Neumáticos de flotación radial para minimizar la huella de compactación en el perfil.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Columna Visual / Imagen apaisada con sello */}
-      <div class="lg:col-span-5 relative">
-        <div class="relative rounded-2xl overflow-hidden border border-agro-green/30 shadow-2xl">
-          <img
-            src="https://images.unsplash.com/photo-1527842891421-42eec6e703ea?auto=format&fit=crop&w=1000&q=80"
-            alt="Productores e ingenieros agrícolas en el lote"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-          <div class="absolute bottom-6 left-6 right-6">
-            <span class="text-xs uppercase tracking-widest text-agro-yellow font-bold">Compromiso y Palabra</span>
-            <p class="text-white text-sm font-medium mt-1">
-              "Tratamos el campo de cada cliente con el mismo esmero y cuidado que si fuera propio."
-            </p>
+      {/* Image Column */}
+      <div class="lg:col-span-5 reveal-right">
+        <div class="relative">
+          <div class="overflow-hidden rounded-2xl border border-[var(--border-color)] shadow-lg bg-[var(--bg-surface)]">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--bg-subtle)]">
+              <img
+                src="./imagenes/imagen-duenos.jpg"
+                alt="Los dueños de AgroServicios junto a maquinaria agrícola John Deere"
+                loading="lazy"
+                decoding="async"
+                width="2400"
+                height="1792"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            {/* Editorial footer caption below photo so owners and tractor are never obscured */}
+            <div class="p-5 sm:p-6 border-t border-[var(--border-color)] bg-[var(--bg-surface)]">
+              <span class="text-xs uppercase tracking-[0.2em] text-[var(--accent-harvest-text)] font-bold block mb-1.5">
+                Compromiso Familiar
+              </span>
+              <p class="text-[var(--text-primary)] text-sm sm:text-base font-display italic leading-relaxed">
+                "Tratamos el campo de cada cliente con el mismo esmero que si fuera propio."
+              </p>
+            </div>
           </div>
+
+          {/* Decorative offset border */}
+          <div class="absolute -z-10 -top-4 -right-4 bottom-4 left-4 rounded-2xl border-2 border-[var(--accent-harvest)]/30" aria-hidden="true"></div>
         </div>
       </div>
 

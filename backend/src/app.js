@@ -56,9 +56,15 @@ const apiLimiter = rateLimit({
 // ENDPOINTS
 // ============================================================================
 
-// Healthcheck
+// Healthcheck mejorado con info de versión y uptime
 app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.status(200).json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: `${Math.round(process.uptime())}s`,
+    environment: process.env.NODE_ENV || 'development',
+    version: '1.0.0',
+  });
 });
 
 // 1. Endpoint actual: Gestión de Formulario de Contacto
@@ -106,13 +112,29 @@ app.use((req, res) => {
   });
 });
 
-// Manejador centralizado de errores
+// Manejador centralizado de errores (Skill: nodejs-backend-patterns)
 app.use((err, req, res, next) => {
-  console.error('[Error de Servidor]:', err.message);
-  res.status(err.status || 500).json({
+  const statusCode = err.status || 500;
+  const isServerError = statusCode >= 500;
+
+  // Logging estructurado (Skill: nodejs-best-practices)
+  if (isServerError) {
+    console.error(JSON.stringify({
+      event: 'SERVER_ERROR',
+      timestamp: new Date().toISOString(),
+      method: req.method,
+      url: req.url,
+      status: statusCode,
+      message: err.message,
+      ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    }));
+  }
+
+  res.status(statusCode).json({
     success: false,
-    message: err.message || 'Error interno del servidor',
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    message: isServerError && process.env.NODE_ENV === 'production'
+      ? 'Error interno del servidor'
+      : err.message || 'Error interno del servidor',
   });
 });
 

@@ -2,39 +2,131 @@
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
-  title = 'AgroServicios | Servicios Agrícolas de Precisión y Maquinaria',
-  description = 'Empresa de servicios agrícolas en Argentina: Cosecha de precisión, siembra directa variable y corte capilar para conservación de humedad en el suelo.',
+  title = 'AgroServicios | Cosecha, Siembra Inteligente y Corte Capilar en la Pampa',
+  description = 'Servicios agrícolas de precisión en la Pampa Húmeda Argentina. Cosecha con mapeo de rinde, siembra neumática variable y corte capilar para conservación de humedad.',
+  ogImage = './hero-field.jpg',
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://agroservicios.com.ar');
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('agro-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (!stored && prefersDark);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.dataset.theme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.setAttribute('content', stored === 'dark' ? 'dark' : stored === 'light' ? 'light' : 'light dark');
+          }
+        } catch (e) {
+          /* Ignore storage access errors in restricted environments */
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    {/* SEO Meta Tags */}
+    {/* ── SEO Meta Tags ──────────────────────── */}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    {/* ── Open Graph ─────────────────────────── */}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:site_name" content="AgroServicios S.A." />
 
-    {/* Google Fonts (Inter & Outfit) */}
+    {/* ── Twitter Card ───────────────────────── */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {/* ── Google Fonts (Playfair Display + Source Sans 3) ── */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    {/* ── Structured Data: LocalBusiness (SEO skill) ──── */}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "AgriculturalService",
+      "name": "AgroServicios S.A.",
+      "description": description,
+      "url": canonicalURL.href,
+      "telephone": "+54-9-3464-51-3747",
+      "email": "borridenis@gmail.com",
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": { "@type": "GeoCoordinates", "latitude": -33.1444, "longitude": -61.4667 },
+        "geoRadius": "300 km"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Arequito",
+        "addressRegion": "Santa Fe",
+        "addressCountry": "AR"
+      },
+      "sameAs": [],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios Agrícolas",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cosecha de Precisión" }},
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Siembra Inteligente" }},
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte Capilar y Desmalezado Mecánico" }}
+        ]
+      }
+    })} />
   </head>
-  <body class="bg-agro-dark-bg text-agro-text-primary antialiased selection:bg-agro-green selection:text-white">
+
+  <body class="bg-[var(--bg-page)] text-[var(--text-primary)] antialiased font-body transition-colors duration-300">
+    {/* ── Skip Link (Accessibility) ──────────── */}
+    <a href="#contenido-principal" class="skip-link">
+      Ir al contenido principal
+    </a>
+
     <slot />
+
+    {/* ── Scroll Reveal Observer (JS) ────────── */}
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
   </body>
 </html>
