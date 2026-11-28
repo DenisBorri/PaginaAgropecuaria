@@ -131,7 +131,7 @@ export const ServicesSection = () => {
                     </div>
                     {/* Stats badge overlay (alto contraste en Claro y Oscuro) */}
                     <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-auto">
-                      <span className="inline-flex items-center gap-2.5 bg-white/95 dark:bg-slate-950/92 backdrop-blur-md border border-[#2E7D32]/30 dark:border-emerald-400/40 text-[#14532D] dark:text-slate-50 text-xs sm:text-sm font-bold tracking-tight px-4 py-2.5 rounded-xl shadow-lg dark:shadow-black/50">
+                      <span className="inline-flex items-center gap-2.5 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border border-[#2E7D32]/30 dark:border-emerald-400/40 text-[#14532D] dark:text-slate-50 text-xs sm:text-sm font-bold tracking-tight px-4 py-2.5 rounded-xl shadow-lg dark:shadow-black/50">
                         <span className="w-6 h-6 rounded-full bg-[#2E7D32]/15 dark:bg-emerald-400/20 text-[#2E7D32] dark:text-emerald-300 flex items-center justify-center shrink-0" aria-hidden="true">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
